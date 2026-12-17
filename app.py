@@ -1,13 +1,10 @@
-
 import os
 import re
 import uuid
 import sqlite3
 import logging
-
 import numpy as np
 import tensorflow as tf
-
 from functools import wraps
 from flask import (
     Flask,
@@ -21,7 +18,6 @@ from flask import (
 
 from tensorflow.keras.preprocessing import image
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
-
 from werkzeug.utils import secure_filename
 from werkzeug.security import (
     generate_password_hash,
@@ -29,10 +25,7 @@ from werkzeug.security import (
 )
 
 
-# ==========================================================
-# 1. APPLICATION CONFIGURATION
-# ==========================================================
-
+# APPLICATION CONFIGURATION
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
@@ -68,11 +61,7 @@ ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 
 logging.basicConfig(level=logging.INFO)
 
-
-# ==========================================================
-# 2. DATABASE CONFIGURATION
-# ==========================================================
-
+# DATABASE CONFIGURATION
 def get_db_connection():
 
     conn = sqlite3.connect(
@@ -84,11 +73,8 @@ def get_db_connection():
 
     return conn
 
-
 def initialize_database():
-
     conn = get_db_connection()
-
     try:
 
         conn.execute("""
@@ -124,16 +110,10 @@ def initialize_database():
 
 initialize_database()
 
-
-# ==========================================================
-# 3. LOAD TRAINED MODEL
-# ==========================================================
-
+# LOAD TRAINED MODEL
 model = None
 
 class_names = []
-
-
 try:
 
     if not os.path.exists(MODEL_PATH):
@@ -181,11 +161,7 @@ except Exception as e:
 
     class_names = []
 
-
-# ==========================================================
-# 4. DISEASE INFORMATION DATABASE
-# ==========================================================
-
+# DISEASE INFORMATION DATABASE
 DISEASE_INFO = {
 
     "Grape___Black_rot": {
@@ -289,7 +265,7 @@ DISEASE_INFO = {
 
 
 # ==========================================================
-# 5. EMAIL VALIDATION
+# EMAIL VALIDATION
 # ==========================================================
 
 def valid_email(email):
@@ -300,7 +276,7 @@ def valid_email(email):
 
 
 # ==========================================================
-# 6. IMAGE VALIDATION
+# IMAGE VALIDATION
 # ==========================================================
 
 def allowed_file(filename):
@@ -317,7 +293,7 @@ def allowed_file(filename):
 
 
 # ==========================================================
-# 7. IMAGE PREDICTION FUNCTION
+# IMAGE PREDICTION FUNCTION
 # ==========================================================
 
 def predict_image(img_path):
@@ -384,7 +360,7 @@ def predict_image(img_path):
 
 
 # ==========================================================
-# 8. LOGIN REQUIRED DECORATOR
+# LOGIN REQUIRED DECORATOR
 # ==========================================================
 
 def login_required(f):
@@ -407,7 +383,7 @@ def login_required(f):
 
 
 # ==========================================================
-# 9. HOME PAGE
+# HOME PAGE
 # ==========================================================
 
 @app.route("/")
@@ -417,7 +393,7 @@ def index():
 
 
 # ==========================================================
-# 10. USER REGISTRATION
+# USER REGISTRATION
 # ==========================================================
 
 @app.route("/register", methods=["GET", "POST"])
@@ -618,7 +594,7 @@ def register():
 
 
 # ==========================================================
-# 11. USER LOGIN
+# USER LOGIN
 # ==========================================================
 
 @app.route("/login", methods=["GET", "POST"])
@@ -787,7 +763,7 @@ def login():
 
 
 # ==========================================================
-# 12. LOGOUT
+# LOGOUT
 # ==========================================================
 
 @app.route("/logout")
@@ -804,7 +780,7 @@ def logout():
 
 
 # ==========================================================
-# 13. ABOUT PAGE
+# ABOUT PAGE
 # ==========================================================
 
 @app.route("/about")
@@ -815,7 +791,7 @@ def about():
 
 
 # ==========================================================
-# 14. GRAPE DISEASE PREDICTION
+# GRAPE DISEASE PREDICTION
 # ==========================================================
 
 @app.route("/predict", methods=["GET", "POST"])
@@ -960,7 +936,7 @@ def predict():
 
 
 # ==========================================================
-# 15. IMAGE UPLOAD SIZE ERROR
+# IMAGE UPLOAD SIZE ERROR
 # ==========================================================
 
 @app.errorhandler(413)
@@ -975,7 +951,7 @@ def file_too_large(error):
 
 
 # ==========================================================
-# 16. APPLICATION START
+# APPLICATION START
 # ==========================================================
 
 if __name__ == "__main__":
